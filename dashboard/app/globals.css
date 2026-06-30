@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grid: rgba(56, 240, 255, 0.05);
+  --grid-strong: rgba(56, 240, 255, 0.09);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background-color: #040813;
+  color: #e2e8f0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle perspective 3D grid backdrop */
+.grid-3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(34, 211, 238, 0.12), transparent 42%),
+    radial-gradient(circle at 82% 8%, rgba(59, 130, 246, 0.1), transparent 40%),
+    linear-gradient(180deg, #040813 0%, #070d1c 55%, #04060f 100%);
+}
+.grid-3d::before {
+  content: "";
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 70%;
+  background-image:
+    linear-gradient(var(--grid-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-strong) 1px, transparent 1px);
+  background-size: 46px 46px;
+  transform: perspective(520px) rotateX(62deg);
+  transform-origin: bottom center;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 75%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent 75%);
+}
+.grid-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 70%);
+  opacity: 0.5;
+}
+
+/* Glassmorphism card */
+.glass {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(20, 33, 63, 0.55) 0%,
+    rgba(10, 18, 36, 0.45) 100%
+  );
+  border: 1px solid rgba(56, 240, 255, 0.12);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(56, 240, 255, 0.35), transparent 40%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+}
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 240, 255, 0.18), transparent);
+}
+
+/* Status dots */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  display: inline-block;
+}
+.dot-green { background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.7); }
+.dot-cyan { background: #38f0ff; box-shadow: 0 0 10px rgba(56, 240, 255, 0.7); }
+.dot-amber { background: #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, 0.7); }
+.dot-red { background: #f87171; box-shadow: 0 0 10px rgba(248, 113, 113, 0.7); }
+.dot-grey { background: #475569; }
+
+/* Thin scrollbars inside panels */
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(56, 240, 255, 0.18); border-radius: 4px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+.recharts-cartesian-axis-tick text {
+  fill: #64748b;
+  font-size: 11px;
+}
+.recharts-tooltip-wrapper { outline: none; }

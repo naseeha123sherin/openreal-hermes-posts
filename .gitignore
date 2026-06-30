@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets / env
+.env
+.env.*
+!.env.example
+
+# Generated media (large, not source)
+outputs/
+
+# Databases / local data
+*.db
+*.sqlite
+*.sqlite3
+dashboard/data/*.db
+
+# Build artifacts
+.next/
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
